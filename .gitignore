@@ -1,0 +1,10 @@
+/build/
+.venv/
+__pycache__/
+*.pyc
+*.class
+.DS_Store
+.env
+.ipynb_checkpoints/
+/instance/
+*.db
