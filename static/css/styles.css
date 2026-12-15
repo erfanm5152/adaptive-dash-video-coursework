@@ -1,0 +1,399 @@
+body {
+    font-family: Arial, sans-serif;
+    background-color: #333333;
+}
+
+.container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    justify-content: center;
+    padding: 20px;
+}
+
+.movie-section {
+    flex-basis: calc(33.333% - 20px);
+    max-width: calc(33.333% - 20px);
+    min-width: 250px;
+    border: 1px solid #000000;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between; /* تغییر از space-between به flex-start */
+    color: white;
+    position: relative;
+    overflow: hidden;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-color: #000;
+    transition: all 0.3s ease-in-out;
+    box-sizing: border-box;
+    min-height: 400px; /* اضافه کردن حداقل ارتفاع */
+    border-radius: 5px
+}
+
+.movie-section:hover {
+    transform: scale(1.05);
+}
+
+.movie-section::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.6);
+    z-index: 1;
+}
+
+.movie-section > * {
+    position: relative;
+    z-index: 2;
+}
+
+.thumbnail {
+    display: none;
+}
+
+#movie1 {
+    background-image: url('../thumbnail/1.jpg');
+}
+
+#movie2 {
+    background-image: url('../thumbnail/2.jpg');
+}
+
+#movie3 {
+    background-image: url('../thumbnail/3.jpg');
+}
+
+#movie4 {
+    background-image: url('../thumbnail/4.jpg');
+}
+
+#movie5 {
+    background-image: url('../thumbnail/5.jpg');
+}
+
+#movie6 {
+    background-image: url('../thumbnail/6.jpg');
+}
+
+.title, .year, .genre, .duration, .type, .summary, .comments {
+    margin-bottom: 10px;
+}
+
+.title:hover, .year:hover, .genre:hover, .duration:hover, .type:hover, .summary:hover {
+    color: #fdf900;
+}
+
+.movie-info {
+    flex-grow: 0;
+    margin-bottom: 20px; /* فاصله بین اطلاعات فیلم و بخش کامنت */
+}
+
+.comments {
+    background-color: rgba(34, 34, 34, 0.62);
+    padding: 10px;
+    border-radius: 5px;
+    flex-grow: 1;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    height: 10%;
+}
+
+.summary {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    display: -webkit-box;
+    -webkit-line-clamp: 3; /* تعداد خطوط نمایش داده شده */
+    -webkit-box-orient: vertical;
+}
+
+.comment-list {
+    flex-grow: 1;
+    list-style: none;
+    padding: 0;
+    max-height: 100px;
+    overflow-y: auto;
+    margin-bottom: 10px;
+    scrollbar-width: thin; /* برای Firefox */
+    scrollbar-color: #444 transparent; /* برای Firefox */
+}
+
+/* برای Webkit browsers (Chrome, Safari, newer versions of Edge) */
+.comment-list::-webkit-scrollbar {
+    width: auto; /* عرض اسکرول‌بار */
+}
+
+.comment-list::-webkit-scrollbar-track {
+    background: transparent; /* رنگ پس‌زمینه مسیر اسکرول */
+}
+
+.comment-list::-webkit-scrollbar-thumb {
+    background-color: #444; /* رنگ اسکرول‌بار */
+    border-radius: 20px; /* گرد کردن گوشه‌های اسکرول‌بار */
+    border: 2px solid transparent; /* ایجاد فاصله از لبه‌ها */
+    background-clip: content-box;
+}
+
+/* برای تغییر رنگ اسکرول‌بار در حالت هاور */
+.comment-list::-webkit-scrollbar-thumb:hover {
+    background-color: #fff;
+}
+
+.comment-list li {
+    background-color: #444;
+    margin-bottom: 5px;
+    padding: 5px;
+    border-radius: 3px;
+}
+
+.comment-buttons {
+    display: flex;
+    justify-content: space-between;
+}
+
+.show-more, .add-comment {
+    background-color: #444;
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    cursor: pointer;
+    border-radius: 5px;
+}
+
+.show-more:hover, .add-comment:hover {
+    background-color: #666;
+}
+
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: rgba(0, 0, 0, 0.5);
+    justify-content: center;
+    align-items: center;
+}
+
+.modal-content {
+    background-color: #333;
+    padding: 20px;
+    border-radius: 5px;
+    width: 80%;
+    max-width: 500px;
+    text-align: center;
+    position: relative;
+
+}
+
+.close-button {
+    color: #aaa;
+    float: right;
+    font-size: 28px;
+    font-weight: bold;
+}
+
+.close-button:hover,
+.close-button:focus {
+    color: #fff;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+textarea {
+    width: 100%;
+    background-color: #444;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    resize: none;
+}
+
+#submit-comment {
+    background-color: #444;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    cursor: pointer;
+    border-radius: 5px;
+}
+
+#submit-comment:hover {
+    background-color: #666;
+}
+
+#modal-text {
+    color: white;
+}
+
+.video-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    color: white;
+}
+
+video {
+    width: 100%;
+    max-width: 800px;
+    margin-bottom: 20px;
+}
+
+.comments {
+    background-color: rgba(34, 34, 34, 0.62);
+    padding: 10px;
+    border-radius: 5px;
+    flex-grow: 1;
+    height: 200px; /* ارتفاع ثابت برای بخش نظرات */
+    overflow-y: auto; /* اضافه کردن اسکرول عمودی در صورت نیاز */
+    display: flex;
+    flex-direction: column;
+}
+
+.comment-list {
+    list-style: none;
+    padding: 0;
+    flex-grow: 1;
+    overflow-y: auto;
+    margin-bottom: 10px; /* فاصله بین لیست نظرات و دکمه‌ها */
+}
+
+.comment-buttons {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: auto; /* قرار دادن دکمه‌ها در پایین بخش نظرات */
+}
+
+.show-more, .add-comment {
+    background-color: #444;
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    cursor: pointer;
+    border-radius: 5px;
+    margin-left: 10px; /* اضافه کردن فاصله بین دکمه‌ها */
+}
+
+/* اضافه کردن این کلاس جدید */
+.show-more {
+    margin-right: auto; /* این دکمه را به سمت چپ می‌برد */
+}
+
+.subtitle {
+    font-size: smaller;
+}
+
+#video-comments {
+    width: 100%;
+    background-color: rgba(34, 34, 34, 0.62);
+    padding: 10px;
+    border-radius: 5px;
+    flex-grow: 1;
+    /*height: 200px; !* ارتفاع ثابت برای بخش نظرات *!*/
+    display: flex;
+    flex-direction: column;
+
+}
+
+#comment-list-video {
+    list-style: none;
+    padding: 0;
+    flex-grow: 1;
+    margin-bottom: 10px; /* فاصله بین لیست نظرات و دکمه‌ها */
+}
+
+#comment-list-video li {
+    background-color: #444;
+    margin-bottom: 5px;
+    padding: 5px;
+    border-radius: 3px;
+}
+
+.movie-section:hover {
+    cursor: pointer;
+}
+
+.comments:hover {
+    cursor: auto;
+}
+
+button:disabled {
+    background-color: #cccccc;
+    color: #666666;
+    cursor: not-allowed;
+    opacity: 0.7;
+}
+
+
+button:disabled:hover {
+    background-color: #cccccc;
+    color: #666666;
+}
+
+#videoTitle, #videoYear, #videoGenre, #videoDuration, #videoType, #videoSummary {
+    text-align: center;
+}
+
+video {
+    border-radius: 5px;
+}
+
+.sentiment {
+    margin-left: 2%;
+    font-size: smaller;
+}
+
+.timestamp {
+    font-size: smaller;
+    color: #888;
+    margin-left: 2%;
+}
+
+.comment-element {
+    display: flex;
+    justify-content: space-between;
+}
+
+#qualitySelector {
+    background-color: #444;
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    cursor: pointer;
+    border-radius: 5px;
+    margin-top: 10px;
+    margin-bottom: 20px;
+    font-size: 14px;
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    background-image: url('data:image/svg+xml;utf8,<svg fill="white" height="24" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="M7 10l5 5 5-5z"/><path d="M0 0h24v24H0z" fill="none"/></svg>');
+    background-repeat: no-repeat;
+    background-position: right 10px top 50%;
+    padding-right: 30px;
+}
+
+#qualitySelector:hover {
+    background-color: #666;
+}
+
+#qualitySelector:focus {
+    outline: none;
+    box-shadow: 0 0 0 2px #888;
+}
+
+#qualitySelector option {
+    background-color: #444;
+    color: white;
+}

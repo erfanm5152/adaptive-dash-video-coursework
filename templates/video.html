@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Video Player</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+    <script src="{{ url_for('static', filename='js/video.js') }}"></script>
+    <script src="https://cdn.dashjs.org/v4.5.0/dash.all.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>
+
+</head>
+<body>
+<div class="video-container">
+    <video id="videoPlayer" controls>
+        <source id="videoSource" src="" type="video/mp4">
+        Your browser does not support the video tag.
+    </video>
+    <select id="qualitySelector" style="display: none;">
+        <option value="auto">Auto</option>
+        <option value="720">720p</option>
+        <option value="480">480p</option>
+        <option value="240">240p</option>
+    </select>
+    <h2 id="videoTitle"></h2>
+    <p id="videoYear"></p>
+    <p id="videoGenre"></p>
+    <p id="videoDuration"></p>
+    <p id="videoType"></p>
+    <p id="videoSummary">AI summary: {{ movie_summary }}</p>
+
+    <div id="video-comments">
+        <h3>Comments</h3>
+        <ul id="comment-list-video">
+            <!-- Comments will be dynamically inserted here -->
+        </ul>
+        <div class="comment-buttons">
+            <button class="show-more" data-movie="">Show More</button>
+            <button class="add-comment" data-movie="">Add Comment</button>
+        </div>
+    </div>
+</div>
+
+<!-- Modal for adding comments -->
+<div id="comment-modal" class="modal">
+    <div class="modal-content" style="  top: 50%;left: 50%;transform: translate(-50%, -50%);">
+        <span class="close-button">&times;</span>
+        <h2 id="modal-text">Add Comment</h2>
+        <textarea id="new-comment" rows="4" placeholder="Enter your comment here..."></textarea>
+        <button id="submit-comment">Submit</button>
+    </div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Video Library</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</head>
+<body>
+<div class="container">
+    <!-- Template for each movie section -->
+    <div class="movie-section" id="movie3" onclick="location.href='/video?id=3';">
+    <div class="movie-info">
+        <img src="/static/demo/thumbnail.jpg" alt="Synthetic video test pattern" class="thumbnail">
+        <div class="details">
+            <h2>Adaptive Streaming Test Pattern</h2>
+            <p>6 seconds · Local MPEG-DASH</p>
+        </div>
+    </div>
+    <div class="comments">
+        <h3>Comments</h3>
+        <ul class="comment-list" id="comment-list3"></ul>
+        <button disabled class="show-more" data-movie="3">Show More</button>
+        <button class="add-comment" data-movie="3">Add Comment</button>
+    </div>
+</div>
+</div>
+
+<!-- Modal for adding comments -->
+<div id="comment-modal" class="modal">
+    <div class="modal-content">
+        <span class="close-button">&times;</span>
+        <h2 id="modal-text">Add Comment</h2>
+        <textarea id="new-comment" rows="4" placeholder="Enter your comment here..."></textarea>
+        <button id="submit-comment">Submit</button>
+    </div>
+</div>
+
+</body>
+</html>
