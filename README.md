@@ -18,6 +18,14 @@ Open `http://127.0.0.1:5000` and select **Adaptive Streaming Test Pattern**. The
 | 90p | 160 × 90 | 96 kb/s |
 | 180p | 320 × 180 | 240 kb/s |
 
+## Read the segment timeline
+
+Both video qualities use three aligned two-second media segments. In the manifest, the timeline's `d="24576"` divided by the `timescale="12288"` gives two seconds per segment. The `r="2"` repeats that duration twice after the first segment, and `startNumber="1"` sets the first file number. Each quality has its own initialization segment. A media filename such as `chunk-stream1-00002.m4s` identifies representation 1 at presentation time 2–4 seconds.
+
+![Manifest-derived timing diagram for the six-second clip, with initialization files and aligned two-second segments at both resolutions](docs/segment-timeline.png)
+
+Use the browser Network panel to inspect the manifest and `.m4s` requests. The two quality tracks share the same time boundaries, so a segment number identifies the same slice of the clip in either track. The exact request sequence depends on the player and the selected quality. [Local DASH manifest and segments](static/demo/)
+
 ## Player and comment example
 
 ![Actual DASH player paused on a decoded video frame and showing the saved test comment](docs/dash-player.png)
